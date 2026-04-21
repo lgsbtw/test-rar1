@@ -1,0 +1,35 @@
+filters:
+  - pandoc/filters/linguistic-markup.lua  # Semantic markup (.gl, .ob, .rc)
+  - pandoc/filters/subtables.lua  # Subtable support
+  - pandoc/filters/glossing-list.lua  # Auto-discover and link glossing abbreviations (must run before pandoc-ling)
+  - pandoc/filters/pandoc-ling.lua  # Linguistic examples
+  - pandoc-crossref  # MUST come before citeproc
+  - citeproc  # Citations - runs after pandoc-crossref
+  - pandoc/filters/simple-tables.lua  # Render all tables with auto-width columns and captions above
+  - pandoc/filters/docx-styles.lua  # Ensure custom styles work in DOCX output
+
+# PDF engine (use LuaLaTeX for Unicode support)
+pdf-engine: lualatex
+
+# Pandoc-crossref configuration (English by default)
+# For German, use: --metadata-file=pandoc/crossref-de-DE.yaml
+metadata-files:
+  - pandoc/crossref-en-US.yaml
+
+# Default metadata values that can be overridden by documents
+metadata:
+  link-citations: true
+  linkReferences: true # For pandoc-crossref to link references
+  codeBlockCaptions: true
+  colorlinks: true
+  urlcolor: BrickRed
+  linkcolor: black
+  citecolor: black
+  toccolor: black
+
+# CSS for HTML output
+css: pandoc/style.css
+
+# Output file settings
+standalone: true
+number-sections: true
